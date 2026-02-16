@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Highway Driving Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="/images/favicon.jpeg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-car"></i>
+        <h1>Highway Driving Simulator</h1>
+      </div>
+      <div class="tagline">AI-Powered Voice & Keyboard Control</div>
+    </header>
+
+    <main class="main-content">
+      <div class="dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-road"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">DISTANCE</div>
+              <div class="stat-value" id="distance">0.00</div>
+              <div class="stat-unit">kilometers</div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">SPEED</div>
+              <div class="stat-value" id="speed">0</div>
+              <div class="speed-bar">
+                <div class="speed-fill" id="speedFill"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-traffic-light"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">STATUS</div>
+              <div class="stat-value" id="status">STOPPED</div>
+              <div class="status-indicator stopped"></div>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-microphone"></i>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">VOICE</div>
+              <div class="stat-value" id="voiceStatus">OFF</div>
+              <div class="status-indicator voice-off"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-section">
+        <div class="game-header">
+          <h2><i class="fas fa-gamepad"></i> Simulation Highway</h2>
+          <div class="lane-indicator">
+            <span>Lane</span>
+            <div class="lane-dots">
+              <span class="lane-dot" data-lane="0"></span>
+              <span class="lane-dot active" data-lane="1"></span>
+              <span class="lane-dot" data-lane="2"></span>
+            </div>
+          </div>
+        </div>
+        
+        <div id="gameArea">
+          <div class="sky">
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+          </div>
+          
+          <div class="mountains">
+            <div class="mountain"></div>
+            <div class="mountain"></div>
+          </div>
+          
+          <div id="grassLeft" class="grass"></div>
+          <div id="grassRight" class="grass"></div>
+          
+          <div class="road-container">
+            <div id="road">
+              <div class="lane"></div>
+              <div class="lane"></div>
+              <div class="lane-markers"></div>
+            </div>
+          </div>
+          
+          <div id="car"></div>
+          
+          <div class="car-shadow"></div>
+        </div>
+      </div>
+
+      <div class="controls-section">
+        <div class="controls-header">
+          <h3><i class="fas fa-cogs"></i> Controls</h3>
+          <div class="control-hint">
+            <i class="fas fa-keyboard"></i> Use Arrow Keys or Click Buttons
+          </div>
+        </div>
+        
+        <div class="controls-grid">
+          <div class="control-group">
+            <div class="control-label">Engine</div>
+            <button class="control-btn success" onclick="startGame()">
+              <i class="fas fa-play"></i> START
+            </button>
+            <button class="control-btn danger" onclick="emergencyStop()">
+              <i class="fas fa-stop-circle"></i> EMERGENCY STOP
+            </button>
+          </div>
+          
+          <div class="control-group">
+            <div class="control-label">Movement</div>
+            <div class="movement-controls">
+              <div class="movement-row">
+                <button class="control-btn movement" onclick="turnLeft()">
+                  <i class="fas fa-arrow-left"></i> LEFT
+                </button>
+                <button class="control-btn movement" onclick="moveForward()">
+                  <i class="fas fa-arrow-up"></i> FORWARD
+                </button>
+                <button class="control-btn movement" onclick="turnRight()">
+                  <i class="fas fa-arrow-right"></i> RIGHT
+                </button>
+              </div>
+              <div class="movement-row">
+                <button class="control-btn movement" onclick="slowDown()">
+                  <i class="fas fa-arrow-down"></i> SLOW DOWN
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="control-group">
+            <div class="control-label">Voice Control</div>
+            <button class="control-btn voice" onclick="startVoice()" id="voiceBtn">
+              <i class="fas fa-microphone"></i> VOICE COMMAND
+            </button>
+            <div class="voice-hint">
+              Try saying: "Go forward", "Turn left", "Slow down", "Emergency stop"
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="keyboard-hint">
+        <div class="keyboard-keys">
+          <kbd><i class="fas fa-arrow-up"></i></kbd>
+          <kbd><i class="fas fa-arrow-left"></i></kbd>
+          <kbd><i class="fas fa-arrow-down"></i></kbd>
+          <kbd><i class="fas fa-arrow-right"></i></kbd>
+          <kbd>Space</kbd>
+        </div>
+        <div class="keyboard-label">Keyboard Controls</div>
+      </div>
+    </main>
+    
+    <footer class="footer">
+      <p>Highway Driving Simulator | AI Backend Integration | Voice & Keyboard Controls</p>
+      <p class="footer-note">Press START to begin simulation. Use arrow keys for movement or click buttons.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
